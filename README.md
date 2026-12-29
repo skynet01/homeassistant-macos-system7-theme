@@ -106,7 +106,7 @@ No SSH or file copying is needed: open **Settings > Dashboards**, choose
 **Resources** from the three-dot menu, and add this URL as a **Stylesheet**:
 
 ```url
-https://cdn.jsdelivr.net/gh/skynet01/homeassistant-macos-system7-theme@v1.0.2/assets/fonts.css
+https://cdn.jsdelivr.net/gh/skynet01/homeassistant-macos-system7-theme@v1.0.3/assets/fonts.css
 ```
 
 This versioned stylesheet loads the bundled Chicago and Geneva files directly from

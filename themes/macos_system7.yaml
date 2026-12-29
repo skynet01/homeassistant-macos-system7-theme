@@ -125,6 +125,7 @@ MacOS System 7 eink theme:
         margin: 0 auto !important;
         padding: 0 10px !important;
         position: relative !important;
+        width: auto !important;
         z-index: 3 !important;
       }
       :host(mini-graph-card) ha-card > .header .name > span {
@@ -1688,6 +1689,7 @@ MacOS System 7 eink theme:
       margin: 0 auto !important;
       padding: 0 10px !important;
       position: relative !important;
+      width: auto !important;
       z-index: 3 !important;
     }
     :host(mini-graph-card) ha-card > .header .name > span {

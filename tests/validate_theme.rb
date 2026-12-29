@@ -461,6 +461,8 @@ theme_variants.each do |name, candidate|
   assert(mini_graph_header&.include?("margin: 0 0 12px !important"), "#{name} Mini Graph Card title bars need the normal content gap")
   assert(mini_graph_css.include?(":host(mini-graph-card) ha-card > .header::before") && mini_graph_css.include?(":host(mini-graph-card) ha-card > .header::after"), "#{name} Mini Graph Card title bars need both corner boxes")
   mini_graph_name = mini_graph_css[/:host\(mini-graph-card\) ha-card > \.header \.name[^\{]*\{([^\}]*)\}/m, 1]
+  graph_name_rules = %w[uix-card-yaml card-mod-card].map { |key| candidate.fetch(key)[/:host\(mini-graph-card\) ha-card > \.header \.name\s*\{([^\}]*)\}/m, 1] }
+  assert(graph_name_rules.all? { |rule| rule&.match?(/^\s*width:\s*auto !important/) }, "#{name} mini graph title must shrink to its text (mini-graph-card 0.14 sets width: 100%)")
   assert(mini_graph_name&.include?("background: var(--macintosh-title-label-background) !important"), "#{name} Mini Graph Card titles need a pure-white backing over the stripes")
   assert(mini_graph_name&.include?("font-family: var(--macintosh-title-font-family) !important"), "#{name} Mini Graph Card titles need Chicago")
   card_mod_mini_graph = candidate.fetch("card-mod-card")[/:host\(mini-graph-card\) ha-card\s*\{([^\}]*)\}/m, 1]
